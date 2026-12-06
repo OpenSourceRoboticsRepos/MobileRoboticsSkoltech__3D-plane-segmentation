@@ -4,23 +4,23 @@ year: 2022
 repo: MobileRoboticsSkoltech__3D-plane-segmentation
 url: https://github.com/MobileRoboticsSkoltech/3D-plane-segmentation
 commit: 9248a08
-paper: EVOPS Benchmark: Evaluation of Plane Segmentation from RGBD and LiDAR Data
+paper: "EVOPS Benchmark: Evaluation of Plane Segmentation from RGBD and LiDAR Data"
 languages: C++, Python (glue), MATLAB (unused)
 ros: none
 upstream_docker: per-method Dockerfiles; CAPE, peac, cpf_segmentation build and run (Ubuntu 18.04); DDPFF broken (gcc:latest now PEP 668, pip install open3d refused); PCL*/TAMS depend on prebuilt pavelmokeev/pcllib (not rebuilt)
 replication_files: CLAUDE.md, Dockerfile, docker/build_methods.sh, docker/compat_std.h, docker/evops_demo.py, docker/evops013_eval.py, docker/run_demo.sh
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: downloaded 1 EVOPS-annotated ICL-NUIM frame (depth from prime-slam/PlaneDetector + GT from prime-slam/algo-runner, <1 MB) and 5 EVOPS CARLA LiDAR scans extracted from carla_res.7z (260 MB download); TUM/ICL/KITTI annotation folders on Google Drive are 404
 demo: runs CAPE, PEAC, DDPFF, PCL RG, PCL CC, TAMS on an annotated ICL-NUIM frame (+ PCL RG on 5 CARLA scans), evaluates with EVOPS (paper-era 0.1.3 and current 1.0.0) and prints them next to paper Table II
 run_command: docker build --progress=plain -t osrr/mobileroboticsskoltech__3d-plane-segmentation:demo . && docker run --rm --name osrr_evops osrr/mobileroboticsskoltech__3d-plane-segmentation:demo
 result: partial
-result_detail: all 6 Table II methods built and evaluated on 1 annotated ICL frame (paper-era EVOPS metrics): ranking/trends match (CAPE/PEAC best precision, PCLRG/TAMS high recall+noise, DDPFF worst; e.g. CAPE P0.40/R0.12/IoU0.72 vs paper 0.55/0.23/0.64), values off by 0.0-0.3; TUM/full ICL data unavailable; CPF segfaults on 22.04 (works in upstream image), STORM-IRIT not built
+result_detail: "all 6 Table II methods built and evaluated on 1 annotated ICL frame (paper-era EVOPS metrics): ranking/trends match (CAPE/PEAC best precision, PCLRG/TAMS high recall+noise, DDPFF worst; e.g. CAPE P0.40/R0.12/IoU0.72 vs paper 0.55/0.23/0.64), values off by 0.0-0.3; TUM/full ICL data unavailable; CPF segfaults on 22.04 (works in upstream image), STORM-IRIT not built"
 fixes: single Ubuntu 22.04 image with apt PCL 1.12.1 instead of pcllib-from-source; -Dpcl_isnan=std::isnan; force-include <fstream>/using std::ofstream for PCL_*/TAMS mains; -DPCL_NO_PRECOMPILE for PCL CC (Eigen assertion in non-NDEBUG Debian libpcl); CPF --vis flag (inverted) to disable viewer; PEAC built target-only (plane_fitter needs OpenNI2) and ini passed explicitly; installed evops 0.1.3 next to 1.0.0 to reproduce the paper-era metric definitions; recovered EVOPS GT frame from authors' side repos since Drive folders are gone
 image_size: 3.06 GB
 build_minutes: 12
 work_minutes: 75
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
